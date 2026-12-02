@@ -1,0 +1,12 @@
+{
+  "name": "art50kit",
+  "version": "1.0.0",
+  "description": "Capa de cumplimiento técnico del art. 50 del Reglamento de IA de la UE para cualquier chatbot: aviso de IA, registro con hash encadenado, escalamiento humano.",
+  "type": "module",
+  "main": "art50kit.js",
+  "exports": { ".": "./art50kit.js", "./widget": "./chat-art50.js", "./widget.css": "./chat-art50.css" },
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+Sitemap: https://pp08-kit-art50-chatbot.vercel.app/sitemap.xml

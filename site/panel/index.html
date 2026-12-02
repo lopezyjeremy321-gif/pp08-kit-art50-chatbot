@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de supervisión · art50kit</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/panel/panel.css"></head>
+<body><header class="cab"><h1>Panel de supervisión</h1><p>Librería Albahaca (demo) · el registro de este navegador · <a href="/ejemplo/">abrir la tienda</a> · <a href="/es/">volver al caso</a></p></header>
+<main><section aria-labelledby="h-inf"><h2 id="h-inf">Informe</h2><p id="informe" role="status"></p><p id="cadena"></p>
+<div class="fila"><button type="button" id="actualizar">Actualizar</button><button type="button" id="exportar">Exportar registro para auditoría (JSONL)</button></div></section>
+<section aria-labelledby="h-pend"><h2 id="h-pend">Escalamientos pendientes (<span id="n-pend">0</span>)</h2><ul id="pendientes" class="pendientes"></ul></section>
+<section aria-labelledby="h-reg"><h2 id="h-reg">Registro (últimas 60 entradas)</h2><div class="scroll"><table id="registro"><caption>Cada entrada guarda el hash de la anterior</caption>
+<thead><tr><th scope="col">N.º</th><th scope="col">Fecha (UTC)</th><th scope="col">Sesión</th><th scope="col">Tipo</th><th scope="col">Contenido (datos personales ocultos)</th><th scope="col">Hash</th></tr></thead><tbody></tbody></table></div></section></main>
+<script type="module" src="/panel/panel.js"></script></body></html>

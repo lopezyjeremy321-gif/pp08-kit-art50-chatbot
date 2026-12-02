@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+site/.vercel/
+.env
+.env*
+.pytest_cache/
+node_modules/
+verificacion/*.log
+verificacion/prospeccion/
+prospeccion/salida/
+kit-js/_*.mjs

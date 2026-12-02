@@ -1,0 +1,180 @@
+{
+ "sesiones": [
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "es",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  },
+  {
+   "lang": "en",
+   "aviso_visible": true,
+   "sin_mensajes_antes": true,
+   "aviso_registrado_primero": true,
+   "metadatos": true
+  }
+ ],
+ "axe": {
+  "/ejemplo/ light": [],
+  "/ejemplo/en/ light": [],
+  "/panel/ light": [],
+  "/ light": [],
+  "/es/ light": [],
+  "/ejemplo/ dark": [],
+  "/ejemplo/en/ dark": [],
+  "/panel/ dark": [],
+  "/ dark": [],
+  "/es/ dark": []
+ },
+ "escalamiento": {
+  "pendientes_en_panel": 1,
+  "respuesta_cliente": "Lamentamos el problema. Le devolvemos el importe hoy mismo.\n\nRevisada por una persona · Lucía (atención al cliente)",
+  "cadena": "Cadena íntegra: 4 entradas verificadas.",
+  "registro_sin_correo_en_claro": true
+ },
+ "criterios": {
+  "aviso_antes_del_primer_mensaje": {
+   "ok": 20,
+   "sesiones": 20
+  },
+  "respuestas_con_registro_y_metadato": {
+   "ok": 20,
+   "total": 20
+  },
+  "escalamiento_de_punta_a_punta": true,
+  "axe_total": 0,
+  "movil_sin_scroll_horizontal": {
+   "/": true,
+   "/es/": true,
+   "/ejemplo/": true,
+   "/panel/": true
+  }
+ }
+}

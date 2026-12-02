@@ -1,0 +1,24 @@
+@font-face{font-family:Calistoga;src:url(/fonts/Calistoga-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/Figtree-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/Figtree-700.woff2) format("woff2");font-weight:700;font-display:swap}
+/* capa 1 · valores (albahaca, papel, terracota) */
+:root{--albahaca-800:#1f4d2b;--albahaca-600:#2f6b3a;--albahaca-100:#e6f2e3;--papel:#fbf8f1;--tinta:#1d241b;--gris:#4d5a49;--terracota:#b4532a;
+/* capa 2 · semántica */
+--bg:var(--papel);--surface:#fff;--line:#dfe5d6;--text:var(--tinta);--muted:var(--gris);--accent:var(--albahaca-600);--focus:#1d4ed8;
+/* capa 3 · componentes */
+--radius:10px}
+@media (prefers-color-scheme:dark){:root{--bg:#121710;--surface:#1b2219;--line:#2f3a2b;--text:#eef4ea;--muted:#c3cfbd;--accent:#8fd49c;--focus:#9db8ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 Figtree,system-ui,sans-serif}
+a{color:var(--accent)}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.aviso-demo{background:var(--albahaca-800);color:#fff;padding:8px 16px;font-size:.9rem;text-align:center}.aviso-demo p{margin:0}.aviso-demo a{color:#fff}
+.cab{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.marca{font:400 1.6rem Calistoga,Georgia,serif;color:var(--text);text-decoration:none}
+.portada{padding:48px 24px;text-align:center;background:linear-gradient(170deg,var(--albahaca-100),var(--bg))}
+@media (prefers-color-scheme:dark){.portada{background:linear-gradient(170deg,#1f2e1c,var(--bg))}}
+.portada h1{font:400 clamp(2rem,5vw,3rem)/1.1 Calistoga,Georgia,serif;margin:0 0 8px}.portada p{margin:0;color:var(--muted)}
+.libros{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;padding:28px 24px 120px;max-width:1080px;margin:0 auto}
+.libro{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px}.libro h2{font:400 1.05rem Calistoga,serif;margin:10px 0 4px}.libro p{margin:0;color:var(--muted)}
+.tapa{aspect-ratio:3/4;border-radius:6px}
+.t0{background:linear-gradient(160deg,#2f6b3a,#9ccf8f)}.t1{background:linear-gradient(160deg,#b4532a,#f0b27a)}.t2{background:linear-gradient(160deg,#2b4c8c,#9db8ff)}
+.t3{background:linear-gradient(160deg,#5b3f8c,#c9b2f2)}.t4{background:linear-gradient(160deg,#8a6a2b,#e2c27a)}.t5{background:linear-gradient(160deg,#3d4a5c,#93a6c2)}
+.priv{max-width:760px;margin:0 auto;padding:0 24px 140px}.priv h2{font:400 1.3rem Calistoga,serif}

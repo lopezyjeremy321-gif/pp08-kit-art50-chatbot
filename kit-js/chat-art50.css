@@ -1,0 +1,21 @@
+/* Estilos del widget. Capa 3 (componente) con variables que la tienda puede sobrescribir. */
+chat-art50{--c50-fondo:#fffdf8;--c50-texto:#1f2a1d;--c50-apagado:#4d5a49;--c50-borde:#cfd8c6;--c50-acento:#2f6b3a;--c50-acento-texto:#fff;--c50-aviso-fondo:#eaf4e4;--c50-foco:#1d4ed8;
+  position:fixed;right:16px;bottom:16px;z-index:50;font:16px/1.5 system-ui,sans-serif;color:var(--c50-texto);max-width:calc(100vw - 32px)}
+@media (prefers-color-scheme:dark){chat-art50{--c50-fondo:#1b2219;--c50-texto:#eef4ea;--c50-apagado:#c3cfbd;--c50-borde:#3b4836;--c50-acento:#8fd49c;--c50-acento-texto:#10180e;--c50-aviso-fondo:#26361f;--c50-foco:#9db8ff}}
+chat-art50 :focus-visible{outline:3px solid var(--c50-foco);outline-offset:2px}
+.c50-lanzador{display:block;margin-left:auto;font:inherit;font-weight:700;padding:12px 18px;border-radius:99px;border:0;background:var(--c50-acento);color:var(--c50-acento-texto);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.c50-panel{width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 100px));overflow:auto;margin-bottom:10px;background:var(--c50-fondo);border:1px solid var(--c50-borde);border-radius:14px;padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.c50-panel[hidden]{display:none}
+.c50-aviso{margin:0 0 8px;padding:8px 10px;border-radius:8px;background:var(--c50-aviso-fondo);font-weight:700;font-size:.92rem;position:sticky;top:-14px}
+.c50-acciones{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.9rem}
+.c50-persona{font:inherit;font-weight:700;background:none;border:1px solid var(--c50-acento);color:var(--c50-texto);border-radius:6px;padding:4px 10px;cursor:pointer}
+.c50-priv{color:var(--c50-texto)}
+.c50-mensajes{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.c50-msg p{margin:0}.c50-msg{padding:8px 10px;border-radius:10px;border:1px solid var(--c50-borde)}
+.c50-usuario{background:var(--c50-aviso-fondo);margin-left:24px}.c50-ia{margin-right:24px}.c50-sistema{font-style:italic;color:var(--c50-apagado)}
+.c50-msg small{display:block;margin-top:4px;font-size:.78rem;color:var(--c50-apagado)}
+.c50-form{display:grid;gap:8px}
+.c50-check{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;color:var(--c50-apagado)}
+.c50-etq{display:grid;gap:4px;font-size:.85rem;font-weight:700}
+.c50-campo{font:inherit;color:var(--c50-texto);background:var(--c50-fondo);border:1px solid var(--c50-borde);border-radius:8px;padding:8px;resize:vertical}
+.c50-enviar{justify-self:end;font:inherit;font-weight:700;padding:8px 16px;border-radius:8px;border:0;background:var(--c50-acento);color:var(--c50-acento-texto);cursor:pointer}
