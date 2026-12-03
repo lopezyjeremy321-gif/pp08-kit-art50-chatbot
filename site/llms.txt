@@ -1,0 +1,13 @@
+# Open-source EU AI Act Article 50 kit for chatbots
+
+> Open-source (MIT) layer for chatbots used in the EU: AI notice before the first message, hash-chained audit log, PII masking and human escalation.
+
+## Pages
+- [Open-source EU AI Act Article 50 kit for chatbots](https://pp08-kit-art50-chatbot.vercel.app/): Open-source (MIT) layer for chatbots used in the EU: AI notice before the first message, hash-chained audit log, PII masking and human escalation.
+- [Kit de código abierto del art. 50 del AI Act para chatbots](https://pp08-kit-art50-chatbot.vercel.app/es/): Capa de código abierto (MIT) para chatbots en la UE: aviso de IA antes del primer mensaje, registro con hash encadenado y datos personales ocultos.
+
+## About
+- Built and operated by Jeiperd Solutions (Jeremy López, Dominican Republic). All services and case studies: https://jeiperd-servicios.vercel.app/all-services/
+- Contact: jeremy@jeiperdservices.com
+
+<!-- generado por scripts/seo.py -->
