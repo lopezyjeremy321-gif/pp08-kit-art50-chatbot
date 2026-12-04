@@ -1,16 +1,406 @@
-{"/": [
-{"q": "Is the EU AI Act Article 50 kit for chatbots open source and free to use?", "a": "Yes, the kit is open source under the MIT licence and the code is on GitHub. Paying is only needed if you want it installed for you, from €900."},
-{"q": "How much does it cost to have the Article 50 kit installed on my existing chatbot?", "a": "From €900, which covers installing it on your chatbot, adapting the AI notice and templates, and training the team that approves escalations. Hosting in the EU (Frankfurt) is available."},
-{"q": "Does the Article 50 kit work with a chatbot built on OpenAI, Anthropic or a local model?", "a": "Yes, you wrap your provider with new Art50Kit({ proveedor }) and it works with OpenAI, Anthropic, a local model or an FAQ like the demo. It is a layer around the chatbot you already have, not another chatbot."},
-{"q": "Where is the chatbot audit log stored and can someone edit it without it showing?", "a": "In the demo it stays in your browser; in production you store it in a JSONL file or Postgres with the Node or Python SDK. Every entry is chained with SHA-256, so an altered entry breaks the chain."},
-{"q": "What personal data does the kit mask before it stores chatbot conversations?", "a": "Emails, phone numbers, IBANs, cards and IDs are masked before storage. Retention is configurable, 180 days by default, with an anchor that keeps the chain verifiable."},
-{"q": "Does installing the kit make my chatbot compliant with Article 50 of the AI Act?", "a": "No, the kit covers the technical side of Article 50 and is not legal advice. Whether you comply is for your lawyer to decide, and the privacy, DPA and notice templates should be reviewed with one too."}
-],
-"/es/": [
-{"q": "¿El kit del art. 50 del Reglamento de IA para chatbots es de código abierto y gratis?", "a": "Sí, el kit es de código abierto con licencia MIT y el código está en GitHub. Solo se paga si quiere que se lo instalen, desde 900 €."},
-{"q": "¿Cuánto cuesta que instalen el kit del art. 50 en el chatbot que ya tengo?", "a": "Desde 900 €, e incluye instalarlo en su chatbot, adaptar el aviso de IA y las plantillas y formar al equipo que aprueba los escalamientos. Hay alojamiento en la UE (Fráncfort) disponible."},
-{"q": "¿Funciona el kit del art. 50 con un chatbot hecho con OpenAI, Anthropic o un modelo local?", "a": "Sí, se envuelve su proveedor con new Art50Kit({ proveedor }) y funciona con OpenAI, Anthropic, un modelo local o unas preguntas frecuentes como en la demo. Es una capa alrededor del chatbot que ya tiene, no otro chatbot."},
-{"q": "¿Dónde se guarda el registro del chatbot y se puede editar sin que se note?", "a": "En la demo queda en su navegador; en producción se guarda en un archivo JSONL o en Postgres con el SDK de Node o de Python. Cada entrada va encadenada con SHA-256, así que una entrada alterada rompe la cadena."},
-{"q": "¿Qué datos personales oculta el kit antes de guardar las conversaciones del chatbot?", "a": "Correos, teléfonos, IBAN, tarjetas y DNI/NIE se ocultan antes de guardar. La retención es configurable, 180 días por defecto, con un ancla que mantiene verificable la cadena."},
-{"q": "¿Instalar el kit hace que mi chatbot quede en regla con el art. 50 del Reglamento de IA?", "a": "No, el kit cubre la parte técnica del art. 50 y no es asesoría legal. Si cumple o no lo decide su abogado, y las plantillas de aviso, privacidad y DPA también hay que revisarlas con uno."}
-]}
+{
+  "/": [
+    {
+      "q": "Is the EU AI Act Article 50 kit for chatbots open source and free to use?",
+      "a": "Yes, the kit is open source under the MIT licence and the code is on GitHub. Paying is only needed if you want it installed for you, from €900."
+    },
+    {
+      "q": "How much does it cost to have the Article 50 kit installed on my existing chatbot?",
+      "a": "From €900, which covers installing it on your chatbot, adapting the AI notice and templates, and training the team that approves escalations. Hosting in the EU (Frankfurt) is available."
+    },
+    {
+      "q": "Does the Article 50 kit work with a chatbot built on OpenAI, Anthropic or a local model?",
+      "a": "Yes, you wrap your provider with new Art50Kit({ proveedor }) and it works with OpenAI, Anthropic, a local model or an FAQ like the demo. It is a layer around the chatbot you already have, not another chatbot."
+    },
+    {
+      "q": "Where is the chatbot audit log stored and can someone edit it without it showing?",
+      "a": "In the demo it stays in your browser; in production the Node or Python SDK writes it to a JSONL file, and a Postgres adapter is on the to-do list. Every entry is chained with SHA-256, so an altered entry breaks the chain."
+    },
+    {
+      "q": "What personal data does the kit mask before it stores chatbot conversations?",
+      "a": "Emails, phone numbers, IBANs, cards and IDs are masked before storage. Retention is configurable, 180 days by default, with an anchor that keeps the chain verifiable."
+    },
+    {
+      "q": "Does installing the kit make my chatbot compliant with Article 50 of the AI Act?",
+      "a": "No, the kit covers the technical side of Article 50 and is not legal advice. Whether you comply is for your lawyer to decide, and the privacy, DPA and notice templates should be reviewed with one too."
+    },
+    {
+      "q": "What does Article 50 of the EU AI Act require from a customer service chatbot?",
+      "a": "In short, people must be told clearly, at the latest at their first interaction, that they are dealing with an AI, unless that is obvious from the context. This is a technical summary, not legal advice."
+    },
+    {
+      "q": "When does the AI Act chatbot transparency obligation start to apply?",
+      "a": "Article 50 applies from August 2, 2026. Machine-readable marking of synthetic content for generative systems already on the market has until December 2, 2026. Check the dates on EUR-Lex."
+    },
+    {
+      "q": "How big can fines be for breaching Article 50 of the AI Act?",
+      "a": "Under Article 99 of Regulation (EU) 2024/1689 they can reach €15 million or 3% of worldwide turnover; for SMEs and startups the cap is the lower of the two. Check the text on EUR-Lex."
+    },
+    {
+      "q": "Has the European Commission published guidance on Article 50?",
+      "a": "Yes, the page notes that the Commission published Article 50 guidelines on July 20, 2026. Your lawyer should read them against your own use case."
+    },
+    {
+      "q": "Were the AI Act deadlines postponed for chatbots too?",
+      "a": "The postponement by the Digital Omnibus on AI (Regulation (EU) 2026/1744) moved high-risk obligations to December 2, 2027 and August 2, 2028. Article 50 transparency still applies from August 2, 2026."
+    },
+    {
+      "q": "Is an online shop's customer service chatbot a high-risk AI system?",
+      "a": "Usually it is treated under the transparency rules, not the high-risk ones, and this kit does not sell high-risk compliance as urgent. Whether your case is high-risk is a legal assessment."
+    },
+    {
+      "q": "Does Article 50 affect a company outside the EU whose chatbot talks to Europeans?",
+      "a": "The kit is aimed at any chatbot used by people in the EU, wherever the business is based. Whether the Act applies to your company is a question for your lawyer."
+    },
+    {
+      "q": "Is a line in my terms of service enough to tell users the chatbot is an AI?",
+      "a": "The kit takes the safer route: a visible notice before the first message, pinned during the chat and logged. Whether another placement would be enough is for your lawyer to judge."
+    },
+    {
+      "q": "What exactly does the AI notice in the widget say?",
+      "a": "The template reads, in short: you are chatting with an AI assistant from your company, not a person, and you can ask for a person at any time. It comes in Spanish, English, French and German."
+    },
+    {
+      "q": "Which languages does the chat widget's AI notice support?",
+      "a": "Spanish, English, French and German. The widget takes the lang attribute or the page language and falls back to Spanish."
+    },
+    {
+      "q": "How can I prove to an auditor that the AI notice was shown before the first message?",
+      "a": "The widget logs the moment the notice is shown, before anything else is enabled, as an entry in the hash-chained log, and the panel exports that log as JSONL."
+    },
+    {
+      "q": "What does machine-readable marking of AI-generated content mean for a chatbot?",
+      "a": "That each answer carries data a program can read saying it was AI-generated. The kit adds metadata to every answer and a data-ai-generated attribute to the message HTML."
+    },
+    {
+      "q": "What metadata does the kit attach to each chatbot answer?",
+      "a": "Whether it was AI-generated, the model, the kit version, an id and the date. The id is the hash of the log entry, so the answer can be traced back to the log."
+    },
+    {
+      "q": "Does the kit mark AI-generated images with C2PA?",
+      "a": "Not yet. C2PA marking for images is pending; the demo does not generate images, so today the kit only marks text answers."
+    },
+    {
+      "q": "What is a hash-chained audit log and why use one for a chatbot?",
+      "a": "Each entry stores the hash of the previous one, so changing or deleting an entry breaks the chain from that point. It lets you show an auditor that the conversation log was not quietly edited."
+    },
+    {
+      "q": "Can a log exported by the JavaScript SDK be verified in Python?",
+      "a": "Yes. Both SDKs use the same serialization, and a test verifies in Python a chain exported by JavaScript."
+    },
+    {
+      "q": "What happens to the hash chain when old conversations are purged after 180 days?",
+      "a": "An anchor entry keeps the last purged hash, so the remaining chain still verifies from that point."
+    },
+    {
+      "q": "Can two simultaneous chat requests corrupt the audit log?",
+      "a": "No. Writes are queued so that concurrent requests do not break the chain."
+    },
+    {
+      "q": "Why mask personal data before storing the chat log instead of afterwards?",
+      "a": "Because data that is never stored in clear cannot leak from the log. It also supports GDPR data minimization; even the draft of an escalated answer is masked."
+    },
+    {
+      "q": "Does GDPR apply to chatbot conversation logs?",
+      "a": "If the logs contain personal data, their processing generally falls under GDPR, which is why the kit masks data, limits retention and includes a record of processing template. Confirm your case with a lawyer."
+    },
+    {
+      "q": "How does a customer reach a human instead of the chatbot?",
+      "a": "A Talk to a person button is always visible in the widget. Pressing it creates an escalation in the queue with no automatic draft."
+    },
+    {
+      "q": "Which chatbot questions never get an automatic answer?",
+      "a": "Sensitive topics such as complaints, refunds and personal data. The draft goes to a queue and is sent only when an identified person approves it."
+    },
+    {
+      "q": "What does the customer see after a person approves an escalated answer?",
+      "a": "The answer arrives labeled Reviewed by a person. Answers nobody reviewed carry the label AI-generated answer."
+    },
+    {
+      "q": "Which topics are blocked before they reach the AI model?",
+      "a": "By default, passwords, card numbers and requests for legal or medical advice. The blocklist is configurable, and those messages never reach the model."
+    },
+    {
+      "q": "How does the kit stop a chatbot session from running up AI costs?",
+      "a": "Each session has a token budget, 8,000 tokens by default and configurable. Once it is used up, the kit stops calling the model and logs the limit."
+    },
+    {
+      "q": "Does the widget ask for consent before saving the conversation?",
+      "a": "Yes. It has a link to your privacy notice and a consent checkbox for saving the conversation, and the kit includes a privacy notice template."
+    },
+    {
+      "q": "What is a data processing agreement and why is it in a chatbot kit?",
+      "a": "A DPA is the GDPR contract between the business that controls the data and a provider that processes it for them. The kit includes a technical DPA template to review with a lawyer."
+    },
+    {
+      "q": "What is a record of processing activities and do I need one for my chatbot?",
+      "a": "It is the GDPR document that lists what personal data you process, why and for how long. The kit includes a template for the chatbot; whether you must keep one is for your lawyer to confirm."
+    },
+    {
+      "q": "How do I add the Article 50 widget to my website?",
+      "a": "Load chat-art50.js and its CSS, add the chat-art50 element with your language, company name and privacy URL, and connect it to an Art50Kit instance that wraps your AI provider."
+    },
+    {
+      "q": "What function signature does my AI provider need to plug into the kit?",
+      "a": "An async function that receives the message and a context and returns an object with the answer text and the tokens used."
+    },
+    {
+      "q": "Which Node.js version does the JavaScript SDK need?",
+      "a": "Node 20 or later, and it also runs in the browser, because the hashing uses Web Crypto."
+    },
+    {
+      "q": "Is there a Python SDK for backends written in Python?",
+      "a": "Yes, with the same API and compatible logs. It writes the log to a JSONL file and has its own tests."
+    },
+    {
+      "q": "Can I install the kit from npm or PyPI?",
+      "a": "Not yet. Publishing the packages on npm and PyPI is pending approval, so today you take the code from the GitHub repository."
+    },
+    {
+      "q": "What does the supervision panel show?",
+      "a": "Pending escalations to approve, the last 60 log entries with their hashes and masked content, a chain check, a report and a button to export the log for an audit as JSONL."
+    },
+    {
+      "q": "Is the bookstore in the demo a real business?",
+      "a": "No. Librería Albahaca is invented; its chat answers from an FAQ without a paid AI model and stores the log only in the visitor's browser."
+    },
+    {
+      "q": "How was the kit tested?",
+      "a": "An end-to-end test checked 20 of 20 sessions with the notice before the first message and 20 of 20 answers logged with metadata, plus a full escalation round trip, 8 JavaScript tests and 6 Python tests."
+    },
+    {
+      "q": "Is the chat widget accessible?",
+      "a": "axe found 0 WCAG 2.2 AA violations on the shop with the widget open, the panel and the case page, in light and dark mode, with no horizontal scroll on mobile."
+    },
+    {
+      "q": "How can I check whether a chatbot on a website shows an AI notice?",
+      "a": "The kit has a prospecting mode that visits one public page once, opens the chat without typing and checks for a visible AI notice, producing a two-page PDF. It is a visual check, not an audit."
+    },
+    {
+      "q": "Can the kit be hosted in the EU?",
+      "a": "Yes, hosting in the EU (Frankfurt) is available as part of the installation service."
+    },
+    {
+      "q": "How do I book a call about installing the kit?",
+      "a": "The page has a button to book 15 minutes; you can also write by email or WhatsApp. Work is done from the Dominican Republic (UTC-4)."
+    },
+    {
+      "q": "Can I cancel the installation after paying?",
+      "a": "Before work starts you get back what you paid minus payment processor fees; once it has started, the work done up to that day is charged."
+    },
+    {
+      "q": "Who owns the installation and the adapted templates?",
+      "a": "Once paid in full, what was made for you is yours. The kit itself stays open source under the MIT license."
+    },
+    {
+      "q": "Has the kit been tested with a real paid AI model?",
+      "a": "Not yet. It is tested with a test provider and the demo uses an FAQ; testing with a real provider is on the to-do list."
+    },
+    {
+      "q": "Is there a video showing the kit in action?",
+      "a": "Yes, the page links a 70-second video of the kit, next to the GitHub repository."
+    }
+  ],
+  "/es/": [
+    {
+      "q": "¿El kit del art. 50 del Reglamento de IA para chatbots es de código abierto y gratis?",
+      "a": "Sí, el kit es de código abierto con licencia MIT y el código está en GitHub. Solo se paga si quiere que se lo instalen, desde 900 €."
+    },
+    {
+      "q": "¿Cuánto cuesta que instalen el kit del art. 50 en el chatbot que ya tengo?",
+      "a": "Desde 900 €, e incluye instalarlo en su chatbot, adaptar el aviso de IA y las plantillas y formar al equipo que aprueba los escalamientos. Hay alojamiento en la UE (Fráncfort) disponible."
+    },
+    {
+      "q": "¿Funciona el kit del art. 50 con un chatbot hecho con OpenAI, Anthropic o un modelo local?",
+      "a": "Sí, se envuelve su proveedor con new Art50Kit({ proveedor }) y funciona con OpenAI, Anthropic, un modelo local o unas preguntas frecuentes como en la demo. Es una capa alrededor del chatbot que ya tiene, no otro chatbot."
+    },
+    {
+      "q": "¿Dónde se guarda el registro del chatbot y se puede editar sin que se note?",
+      "a": "En la demo queda en su navegador; en producción el SDK de Node o de Python lo escribe en un archivo JSONL, y el adaptador de Postgres está pendiente. Cada entrada va encadenada con SHA-256, así que una entrada alterada rompe la cadena."
+    },
+    {
+      "q": "¿Qué datos personales oculta el kit antes de guardar las conversaciones del chatbot?",
+      "a": "Correos, teléfonos, IBAN, tarjetas y DNI/NIE se ocultan antes de guardar. La retención es configurable, 180 días por defecto, con un ancla que mantiene verificable la cadena."
+    },
+    {
+      "q": "¿Instalar el kit hace que mi chatbot quede en regla con el art. 50 del Reglamento de IA?",
+      "a": "No, el kit cubre la parte técnica del art. 50 y no es asesoría legal. Si cumple o no lo decide su abogado, y las plantillas de aviso, privacidad y DPA también hay que revisarlas con uno."
+    },
+    {
+      "q": "¿Qué exige el artículo 50 del Reglamento de IA de la UE a un chatbot de atención al cliente?",
+      "a": "En resumen, que se informe a las personas de forma clara, a más tardar en la primera interacción, de que hablan con una IA, salvo que resulte evidente por el contexto. Es un resumen técnico, no asesoría legal."
+    },
+    {
+      "q": "¿Desde cuándo aplica la obligación de transparencia del Reglamento de IA a los chatbots?",
+      "a": "El art. 50 aplica desde el 2 de agosto de 2026. El marcado legible por máquina del contenido sintético de sistemas generativos ya en el mercado tiene hasta el 2 de diciembre de 2026. Compruebe las fechas en EUR-Lex."
+    },
+    {
+      "q": "¿De cuánto pueden ser las multas por incumplir el art. 50 del Reglamento de IA?",
+      "a": "Según el art. 99 del Reglamento (UE) 2024/1689 pueden llegar a 15 millones de euros o al 3 % de la facturación mundial; para pymes y startups el tope es el menor de los dos. Compruebe el texto en EUR-Lex."
+    },
+    {
+      "q": "¿La Comisión Europea ha publicado directrices sobre el art. 50?",
+      "a": "Sí, la página indica que la Comisión publicó las directrices del art. 50 el 20 de julio de 2026. Conviene que su abogado las lea frente a su caso concreto."
+    },
+    {
+      "q": "¿También se aplazaron los plazos del Reglamento de IA para los chatbots?",
+      "a": "El aplazamiento del Digital Omnibus on AI (Reglamento (UE) 2026/1744) movió las obligaciones de alto riesgo al 2 de diciembre de 2027 y al 2 de agosto de 2028. La transparencia del art. 50 sigue aplicando desde el 2 de agosto de 2026."
+    },
+    {
+      "q": "¿El chatbot de atención al cliente de una tienda online es un sistema de IA de alto riesgo?",
+      "a": "Normalmente se trata bajo las normas de transparencia, no las de alto riesgo, y este kit no vende el alto riesgo como urgente. Si su caso es de alto riesgo es una valoración legal."
+    },
+    {
+      "q": "¿El art. 50 afecta a una empresa de fuera de la UE cuyo chatbot habla con europeos?",
+      "a": "El kit está pensado para cualquier chatbot que usen personas en la UE, esté donde esté la empresa. Si el Reglamento se aplica a su empresa es una pregunta para su abogado."
+    },
+    {
+      "q": "¿Basta con una línea en mis condiciones de uso para avisar de que el chatbot es una IA?",
+      "a": "El kit toma la vía más prudente: un aviso visible antes del primer mensaje, fijo durante la conversación y registrado. Si otra ubicación bastaría lo valora su abogado."
+    },
+    {
+      "q": "¿Qué dice exactamente el aviso de IA del widget?",
+      "a": "La plantilla dice, en resumen: está hablando con un asistente de inteligencia artificial de su empresa, no con una persona, y puede pedir una persona en cualquier momento. Viene en español, inglés, francés y alemán."
+    },
+    {
+      "q": "¿En qué idiomas está el aviso de IA del widget?",
+      "a": "Español, inglés, francés y alemán. El widget usa el atributo lang o el idioma de la página y, si no lo reconoce, cae al español."
+    },
+    {
+      "q": "¿Cómo demuestro ante un auditor que el aviso de IA se mostró antes del primer mensaje?",
+      "a": "El widget registra el momento en que se muestra el aviso, antes de habilitar nada, como una entrada del registro encadenado, y el panel exporta ese registro en JSONL."
+    },
+    {
+      "q": "¿Qué significa marcar en formato legible por máquina el contenido generado por IA de un chatbot?",
+      "a": "Que cada respuesta lleve datos que un programa pueda leer indicando que la generó una IA. El kit añade metadatos a cada respuesta y el atributo data-ai-generated al HTML del mensaje."
+    },
+    {
+      "q": "¿Qué metadatos añade el kit a cada respuesta del chatbot?",
+      "a": "Si la generó una IA, el modelo, la versión del kit, un id y la fecha. El id es el hash de la entrada del registro, así que la respuesta se puede rastrear hasta el registro."
+    },
+    {
+      "q": "¿El kit marca con C2PA las imágenes generadas por IA?",
+      "a": "Todavía no. El marcado C2PA de imágenes está pendiente; la demo no genera imágenes, así que hoy el kit solo marca respuestas de texto."
+    },
+    {
+      "q": "¿Qué es un registro con hash encadenado y para qué sirve en un chatbot?",
+      "a": "Cada entrada guarda el hash de la anterior, así que cambiar o borrar una entrada rompe la cadena desde ese punto. Permite mostrar a un auditor que el registro de conversaciones no se editó a escondidas."
+    },
+    {
+      "q": "¿Un registro exportado con el SDK de JavaScript se puede verificar en Python?",
+      "a": "Sí. Los dos SDK usan la misma serialización, y una prueba verifica en Python una cadena exportada por JavaScript."
+    },
+    {
+      "q": "¿Qué pasa con la cadena de hash cuando se borran las conversaciones de más de 180 días?",
+      "a": "Una entrada ancla guarda el último hash purgado, así que la cadena que queda se sigue verificando desde ese punto."
+    },
+    {
+      "q": "¿Dos peticiones simultáneas al chat pueden romper el registro?",
+      "a": "No. Las escrituras van en cola para que dos peticiones a la vez no rompan la cadena."
+    },
+    {
+      "q": "¿Por qué ocultar los datos personales antes de guardar el registro y no después?",
+      "a": "Porque un dato que nunca se guarda en claro no se puede filtrar desde el registro. Además va en línea con la minimización del RGPD; hasta el borrador de un escalamiento se guarda oculto."
+    },
+    {
+      "q": "¿El RGPD se aplica a los registros de conversaciones de un chatbot?",
+      "a": "Si los registros contienen datos personales, su tratamiento en general entra en el RGPD; por eso el kit oculta datos, limita la conservación e incluye plantilla de registro de actividades. Confirme su caso con un abogado."
+    },
+    {
+      "q": "¿Cómo pide un cliente hablar con una persona en lugar del chatbot?",
+      "a": "El botón «Hablar con una persona» está siempre visible en el widget. Al pulsarlo se crea un escalamiento en la cola sin borrador automático."
+    },
+    {
+      "q": "¿Qué preguntas del chatbot nunca reciben una respuesta automática?",
+      "a": "Los temas sensibles, como reclamaciones, reembolsos y datos personales. El borrador va a una cola y solo sale cuando lo aprueba una persona identificada."
+    },
+    {
+      "q": "¿Qué ve el cliente después de que una persona aprueba una respuesta escalada?",
+      "a": "La respuesta llega con la etiqueta «Revisada por una persona». Las respuestas que nadie revisó llevan la etiqueta «Respuesta generada por IA»."
+    },
+    {
+      "q": "¿Qué temas se bloquean antes de llegar al modelo de IA?",
+      "a": "Por defecto, contraseñas, números de tarjeta y peticiones de consejo legal o médico. La lista es configurable y esos mensajes nunca llegan al modelo."
+    },
+    {
+      "q": "¿Cómo evita el kit que una sesión del chatbot dispare el gasto en IA?",
+      "a": "Cada sesión tiene un presupuesto de tokens, 8.000 por defecto y configurable. Al agotarse, el kit deja de llamar al modelo y registra el límite."
+    },
+    {
+      "q": "¿El widget pide consentimiento antes de guardar la conversación?",
+      "a": "Sí. Tiene un enlace a su aviso de privacidad y una casilla de consentimiento para guardar la conversación, y el kit incluye una plantilla de aviso de privacidad."
+    },
+    {
+      "q": "¿Qué es un acuerdo de tratamiento de datos (DPA) y por qué viene en un kit de chatbot?",
+      "a": "El DPA es el contrato del RGPD entre la empresa responsable de los datos y el proveedor que los trata por su cuenta. El kit incluye una plantilla técnica de DPA para revisar con un abogado."
+    },
+    {
+      "q": "¿Qué es el registro de actividades de tratamiento y lo necesito para mi chatbot?",
+      "a": "Es el documento del RGPD que lista qué datos personales trata, para qué y durante cuánto tiempo. El kit trae una plantilla para el chatbot; si está obligado a llevarlo lo confirma su abogado."
+    },
+    {
+      "q": "¿Cómo añado el widget del art. 50 a mi web?",
+      "a": "Cargue chat-art50.js y su CSS, ponga el elemento chat-art50 con su idioma, el nombre de la empresa y la URL de privacidad, y conéctelo a una instancia de Art50Kit que envuelva a su proveedor de IA."
+    },
+    {
+      "q": "¿Qué firma de función necesita mi proveedor de IA para conectarse al kit?",
+      "a": "Una función async que recibe el mensaje y un contexto y devuelve un objeto con el texto de la respuesta y los tokens usados."
+    },
+    {
+      "q": "¿Qué versión de Node.js necesita el SDK de JavaScript?",
+      "a": "Node 20 o posterior, y también funciona en el navegador, porque el hash usa Web Crypto."
+    },
+    {
+      "q": "¿Hay un SDK de Python para backends hechos en Python?",
+      "a": "Sí, con la misma API y registros compatibles. Escribe el registro en un archivo JSONL y tiene sus propias pruebas."
+    },
+    {
+      "q": "¿Puedo instalar el kit desde npm o PyPI?",
+      "a": "Todavía no. Publicar los paquetes en npm y PyPI está pendiente de aprobación, así que hoy el código se toma del repositorio de GitHub."
+    },
+    {
+      "q": "¿Qué muestra el panel de supervisión?",
+      "a": "Los escalamientos pendientes de aprobar, las últimas 60 entradas del registro con su hash y el contenido con datos ocultos, la verificación de la cadena, un informe y la exportación del registro en JSONL para auditoría."
+    },
+    {
+      "q": "¿La librería de la demo es un negocio real?",
+      "a": "No. Librería Albahaca es inventada; su chat responde con preguntas frecuentes, sin un modelo de IA de pago, y guarda el registro solo en el navegador de quien la prueba."
+    },
+    {
+      "q": "¿Cómo se probó el kit?",
+      "a": "Una prueba de punta a punta comprobó 20 de 20 sesiones con el aviso antes del primer mensaje y 20 de 20 respuestas registradas con metadatos, más un escalamiento completo, 8 pruebas de JavaScript y 6 de Python."
+    },
+    {
+      "q": "¿El widget de chat es accesible?",
+      "a": "axe encontró 0 violaciones de WCAG 2.2 AA en la tienda con el widget abierto, el panel y la página del caso, en modo claro y oscuro, sin scroll horizontal en móvil."
+    },
+    {
+      "q": "¿Cómo puedo comprobar si el chatbot de una web muestra un aviso de IA?",
+      "a": "El kit tiene un modo prospección que visita una vez una página pública, abre el chat sin escribir y busca un aviso de IA visible, y genera un PDF de dos páginas. Es una comprobación visual, no una auditoría."
+    },
+    {
+      "q": "¿El kit se puede alojar en la UE?",
+      "a": "Sí, el alojamiento en la UE (Fráncfort) está disponible como parte del servicio de instalación."
+    },
+    {
+      "q": "¿Cómo reservo una llamada para instalar el kit?",
+      "a": "La página tiene un botón para agendar 15 minutos; también puede escribir por correo o WhatsApp. Se trabaja desde República Dominicana (UTC-4)."
+    },
+    {
+      "q": "¿Puedo cancelar la instalación después de pagar?",
+      "a": "Si cancela antes de que empiece el trabajo, se devuelve lo pagado menos las comisiones del procesador de pago; una vez empezado, se cobra el trabajo hecho hasta ese día."
+    },
+    {
+      "q": "¿De quién son la instalación y las plantillas adaptadas?",
+      "a": "Al pagar por completo, lo hecho para usted pasa a ser suyo. El kit en sí sigue siendo código abierto con licencia MIT."
+    },
+    {
+      "q": "¿El kit se ha probado con un modelo de IA de pago real?",
+      "a": "Todavía no. Está probado con un proveedor de prueba y la demo usa preguntas frecuentes; la prueba con un proveedor real está en pendientes."
+    },
+    {
+      "q": "¿Hay un video que muestre el kit funcionando?",
+      "a": "Sí, la página enlaza un video de 70 segundos del kit, junto al repositorio de GitHub."
+    }
+  ]
+}
