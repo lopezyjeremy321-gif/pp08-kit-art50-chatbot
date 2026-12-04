@@ -1,4 +1,4 @@
-"""Páginas del caso (EN en /, ES en /es/) con la tabla «requisito → cómo lo cubre el kit»."""
+"""Páginas del caso (EN en /, ES en /es/) con la tabla de requisitos y cómo los cubre el kit."""
 from __future__ import annotations
 
 import html
@@ -28,17 +28,17 @@ REQ = [
 ]
 
 T = {
-    "en": {"path": "/", "other": "/es/", "ol": "Español", "title": "AI Act Article 50 compliance kit for any chatbot · PP08",
-           "desc": "Open-source compliance layer for chatbots used by people in the EU: AI notice before the first message, hash-chained audit log, PII masking, human escalation, cost limits, provenance metadata. JavaScript widget, Node and Python SDKs.",
-           "skip": "Skip to content", "tag": "PP08 · Art. 50 kit", "chip": "EU AI Act Art. 50 · in force since August 2, 2026",
-           "h1": "Your chatbot already talks to Europeans. Does it say it's an AI?",
-           "hero": "Not another chatbot: the compliance layer you put around the one you have. A widget that shows the AI notice before the first message, an audit log no one can quietly edit, and a queue where a person approves sensitive answers.",
+    "en": {"path": "/", "other": "/es/", "ol": "Español", "title": "EU AI Act Article 50 kit for chatbots | Jeiperd",
+           "desc": "Open-source (MIT) EU AI Act Article 50 layer for chatbots: AI notice before the first message, hash-chained audit log and PII masking. Try the demo shop.",
+           "skip": "Skip to content", "tag": "PP08 · Art. 50 kit", "chip": "Article 50 of the EU AI Act applies from August 2, 2026",
+           "h1": "EU AI Act Article 50 kit for chatbots: AI notice, audit log and human escalation",
+           "hero": "Your chatbot already talks to Europeans. Does it say it's an AI? This is not another chatbot: the compliance layer you put around the one you have. A widget that shows the AI notice before the first message, an audit log that shows any later edit, and a queue where a person approves sensitive answers.",
            "cta": "Try it in the demo shop", "cta2": "Open the supervision panel",
            "why_h": "Why now", "why": ["Article 50 of the AI Act applies from August 2, 2026: whoever deploys a chatbot for people in the EU must tell them they are dealing with an AI. Machine-readable marking of synthetic content for generative systems already on the market has until December 2, 2026.",
                                      "The Commission published Article 50 guidelines on July 20, 2026.",
                                      "Fines under Article 99 of Regulation (EU) 2024/1689 for breaching obligations such as Article 50 reach €15 million or 3% of worldwide turnover; for SMEs and startups the cap is the lower of the two. Check the text on EUR-Lex.",
                                      "High-risk obligations were pushed to December 2, 2027 and August 2, 2028 by the Digital Omnibus on AI (Regulation (EU) 2026/1744): this kit does not sell them as urgent."],
-           "tbl": "Requirement → how the kit covers it", "th": ["Requirement", "How the kit covers it"],
+           "tbl": "Each requirement and how the kit covers it", "th": ["Requirement", "How the kit covers it"],
            "res_h": "Measured", "stats": ["sessions with the AI notice before the first message (automated end-to-end test)", "answers with a log entry and metadata", "escalation from chat to person to customer, end to end", "axe violations in the widget, shop and panel"],
            "how_h": "How to add it", "steps": ["Load chat-art50.js and add <chat-art50 lang=\"es\" empresa=\"…\" privacidad=\"…\">.", "Wrap your AI provider with new Art50Kit({ proveedor }) — OpenAI, Anthropic, a local model or an FAQ like the demo.",
                                                 "Store the log where you want: browser for the demo, a JSONL file or Postgres in production (Node or Python SDK).", "A person reviews the queue in the panel and exports the log for the auditor."],
@@ -46,17 +46,17 @@ T = {
            "price_h": "Price", "price": "The kit is open source (MIT). Installing it on your chatbot, adapting the notice and templates and training the team that approves escalations: from €900. Hosting in the EU (Frankfurt) available.",
            "note_h": "What this is not", "notes": ["Not legal advice. It covers the technical side of Article 50; whether you comply is for your lawyer to decide.", "The shop and its conversations are invented. The demo chat answers from an FAQ, without a paid AI model, and keeps the log only in your browser.", "Publishing the SDKs on npm and PyPI is pending Jeremy's approval."],
            "foot": "Jeremy López · Jeiperd Solutions · Dominican Republic (UTC-4)", "book": "Book 15 minutes"},
-    "es": {"path": "/es/", "other": "/", "ol": "English", "title": "Kit de cumplimiento del art. 50 del Reglamento de IA para cualquier chatbot · PP08",
-           "desc": "Capa de cumplimiento de código abierto para chatbots que atienden a personas en la UE: aviso de IA antes del primer mensaje, registro auditable con hash encadenado, datos personales ocultos, escalamiento a una persona, límites de costo y metadatos de procedencia. Widget en JavaScript y SDK para Node y Python.",
-           "skip": "Saltar al contenido", "tag": "PP08 · Kit del art. 50", "chip": "Reglamento de IA de la UE · art. 50 · en vigor desde el 2 de agosto de 2026",
-           "h1": "Su chatbot ya habla con europeos. ¿Dice que es una IA?",
-           "hero": "No es otro chatbot: es la capa de cumplimiento que se pone alrededor del que ya tiene. Un widget que muestra el aviso de IA antes del primer mensaje, un registro que nadie puede editar sin que se note y una cola donde una persona aprueba las respuestas delicadas.",
+    "es": {"path": "/es/", "other": "/", "ol": "English", "title": "Kit del art. 50 del AI Act para chatbots | Jeiperd",
+           "desc": "Capa de código abierto (MIT) del art. 50 para chatbots en la UE: aviso de IA antes del primer mensaje, registro con hash y datos ocultos. Pruebe la demo.",
+           "skip": "Saltar al contenido", "tag": "PP08 · Kit del art. 50", "chip": "El art. 50 del Reglamento de IA de la UE se aplica desde el 2 de agosto de 2026",
+           "h1": "Kit del art. 50 del AI Act para chatbots: aviso de IA, registro y escalamiento humano",
+           "hero": "Su chatbot ya habla con europeos. ¿Dice que es una IA? Esto no es otro chatbot: es la capa de cumplimiento que se pone alrededor del que ya tiene. Un widget que muestra el aviso de IA antes del primer mensaje, un registro que nadie puede editar sin que se note y una cola donde una persona aprueba las respuestas delicadas.",
            "cta": "Pruébelo en la tienda demo", "cta2": "Abrir el panel de supervisión",
            "why_h": "Por qué ahora", "why": ["El art. 50 del Reglamento de IA aplica desde el 2 de agosto de 2026: quien despliega un chatbot para personas en la UE debe informar de que interactúan con una IA. El marcado legible por máquina del contenido sintético de sistemas generativos ya en el mercado tiene hasta el 2 de diciembre de 2026.",
                                              "La Comisión publicó las directrices del art. 50 el 20 de julio de 2026.",
                                              "Las multas del art. 99 del Reglamento (UE) 2024/1689 por incumplir obligaciones como el art. 50 llegan a 15 millones de euros o el 3 % de la facturación mundial; para pymes y startups el tope es el MENOR de los dos. Compruebe el texto en EUR-Lex.",
                                              "Las obligaciones de alto riesgo se retrasaron al 2 de diciembre de 2027 y al 2 de agosto de 2028 con el Digital Omnibus on AI (Reglamento (UE) 2026/1744): este kit no las vende como urgentes."],
-           "tbl": "Requisito → cómo lo cubre el kit", "th": ["Requisito", "Cómo lo cubre el kit"],
+           "tbl": "Cada requisito y cómo lo cubre el kit", "th": ["Requisito", "Cómo lo cubre el kit"],
            "res_h": "Medido", "stats": ["sesiones con el aviso de IA antes del primer mensaje (prueba automática de punta a punta)", "respuestas con su entrada en el registro y sus metadatos", "escalamiento del chat a una persona y de vuelta al cliente, de punta a punta", "violaciones de axe en el widget, la tienda y el panel"],
            "how_h": "Cómo se añade", "steps": ["Cargar chat-art50.js y poner <chat-art50 lang=\"es\" empresa=\"…\" privacidad=\"…\">.", "Envolver su proveedor de IA con new Art50Kit({ proveedor }): OpenAI, Anthropic, un modelo local o unas preguntas frecuentes como en la demo.",
                                                   "Guardar el registro donde quiera: el navegador en la demo, un archivo JSONL o Postgres en producción (SDK de Node o de Python).", "Una persona revisa la cola en el panel y exporta el registro para el auditor."],
@@ -88,8 +88,8 @@ def page(lang: str, res: dict | None) -> str:
 <meta name="theme-color" content="#0b1a3d"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script></head>
 <body><a class="skip" href="#main">{t["skip"]}</a>
-<header class="hallmark"><div class="bar"><span class="tag"><span class="estrella" aria-hidden="true">★</span>{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
-<div class="hero"><span class="chip">{t["chip"]}</span><h1>{t["h1"]}</h1><p>{E(t["hero"])}</p>
+<header class="hallmark"><div class="bar"><span class="tag">{t["tag"]}</span><a href="{t["other"]}" hreflang="{"es" if lang == "en" else "en"}" lang="{"es" if lang == "en" else "en"}">{t["ol"]}</a></div>
+<div class="hero"><h1>{t["h1"]}</h1><p>{E(t["hero"])} {t["chip"]}.</p>
 <p><a class="cta" href="{"/ejemplo/en/" if lang == "en" else "/ejemplo/"}">{t["cta"]}</a><a class="cta sec" href="/panel/">{t["cta2"]}</a></p></div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="h-why"><h2 id="h-why">{t["why_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["why"])}</ul></section>
@@ -97,7 +97,7 @@ def page(lang: str, res: dict | None) -> str:
 {stats}
 <section aria-labelledby="h-how"><h2 id="h-how">{t["how_h"]}</h2><ol class="steps">{"".join(f"<li>{E(x)}</li>" for x in t["steps"])}</ol>
 <h3 class="h-sub">{t["dl_h"]}</h3><ul class="descargas">{dl}<li><a href="/media/demo.mp4">{"Video (70 s)" if lang == "en" else "Video (70 s)"}</a></li><li><a href="{REPO}">GitHub</a></li></ul></section>
-<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="cta" href="{CAL}">{t["book"]}</a></p></section>
+<section aria-labelledby="h-price"><h2 id="h-price">{t["price_h"]}</h2><p>{E(t["price"])}</p><p><a class="link-sec" href="{CAL}">{t["book"]}</a></p></section>
 <section aria-labelledby="h-note"><h2 id="h-note">{t["note_h"]}</h2><ul class="note">{"".join(f"<li>{E(x)}</li>" for x in t["notes"])}</ul></section>
 </main><footer class="wrap"><p>{t["foot"]} · <a href="mailto:{MAIL}">{MAIL}</a></p></footer></body></html>
 """

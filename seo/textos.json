@@ -1,10 +1,10 @@
 {
   "/": {
-    "title": "Open-source EU AI Act Article 50 kit for chatbots",
-    "description": "Open-source (MIT) layer for chatbots used in the EU: AI notice before the first message, hash-chained audit log, PII masking and human escalation."
+    "title": "EU AI Act Article 50 kit for chatbots | Jeiperd",
+    "description": "Open-source (MIT) EU AI Act Article 50 layer for chatbots: AI notice before the first message, hash-chained audit log and PII masking. Try the demo shop."
   },
   "/es/": {
-    "title": "Kit de código abierto del art. 50 del AI Act para chatbots",
-    "description": "Capa de código abierto (MIT) para chatbots en la UE: aviso de IA antes del primer mensaje, registro con hash encadenado y datos personales ocultos."
+    "title": "Kit del art. 50 del AI Act para chatbots | Jeiperd",
+    "description": "Capa de código abierto (MIT) del art. 50 para chatbots en la UE: aviso de IA antes del primer mensaje, registro con hash y datos ocultos. Pruebe la demo."
   }
 }
